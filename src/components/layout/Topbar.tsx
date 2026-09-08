@@ -39,6 +39,17 @@ export const Topbar: React.FC<TopbarProps> = ({ onMenuClick, title, subtitle, ac
   const getBreadcrumb = () => {
     const path = pathname;
     if (path === '/') return 'Dashboard';
+    // Specific overrides for nested paths
+    if (path.startsWith('/finance/expenses')) return 'Expenses';
+    if (path.startsWith('/attendance/approval')) return 'Attendance Approval';
+    if (path.startsWith('/attendance/staff')) return 'Staff Attendance';
+    if (path.startsWith('/attendance/history')) return 'Attendance Reports';
+    if (path.startsWith('/attendance')) return 'Attendance';
+    if (path.startsWith('/students/new')) return 'Register Student';
+    if (path.startsWith('/students/profile')) return 'Student Profile';
+    if (path.startsWith('/students')) return 'Student Management';
+    if (path.startsWith('/fees')) return 'Fee Management';
+    if (path.startsWith('/finance')) return 'Finance';
     const firstSegment = path.split('/')[1];
     if (!firstSegment) return 'Dashboard';
     return firstSegment.charAt(0).toUpperCase() + firstSegment.slice(1);

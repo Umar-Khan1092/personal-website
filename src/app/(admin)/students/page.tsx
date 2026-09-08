@@ -40,6 +40,7 @@ export const StudentRecords: React.FC = () => {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
 
   const [drawerStudent, setDrawerStudent] = useState<any | null>(null);
+  const [viewingProfileId, setViewingProfileId] = useState<string | null>(null);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -217,13 +218,16 @@ export const StudentRecords: React.FC = () => {
               <h2 style={{ fontSize: '1.5rem', color: 'var(--color-text-main)', margin: '0 0 8px 0' }}>Classes & Sections</h2>
               <p className="subtitle" style={{ margin: 0, color: 'var(--color-text-muted)' }}>Select a class to view its enrolled students.</p>
             </div>
-            <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
               <div className="stat-card" style={{ padding: '12px 20px', backgroundColor: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
                 <span className="stat-value" style={{ display: 'block', fontSize: '1.25rem', fontWeight: 700, color: '#1d4ed8' }}>
                   {classGroups.reduce((sum, g) => sum + g.studentCount, 0)}
                 </span>
                 <span className="stat-label" style={{ fontSize: '0.875rem', color: '#3b82f6', fontWeight: 600 }}>Total Active Students</span>
               </div>
+              <button className="btn-primary" onClick={() => router.push('/students/new')} style={{ whiteSpace: 'nowrap' }}>
+                + Register New
+              </button>
             </div>
           </div>
 
@@ -336,9 +340,9 @@ export const StudentRecords: React.FC = () => {
               />
             </div>
             
-            <div className="filters" style={{ flexWrap: 'wrap', gap: '12px', display: 'flex' }}>
-              <button className="btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '8px' }} onClick={() => setIsBulkUploadOpen(true)}>
-                <UploadCloud size={16} /> Import CSV
+            <div className="filters" style={{ flexWrap: 'wrap', gap: '12px', display: 'flex', alignItems: 'center' }}>
+              <button className="btn-primary" onClick={() => router.push('/students/new')} style={{ height: '40px', padding: '0 16px', fontSize: '14px' }}>
+                + Register New
               </button>
             </div>
           </div>
@@ -352,6 +356,7 @@ export const StudentRecords: React.FC = () => {
                   <th>Father's Name</th>
                   <th>Class</th>
                   <th>Section</th>
+                  <th>Admission Date</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -381,6 +386,7 @@ export const StudentRecords: React.FC = () => {
                       </td>
                       <td>{student.academic_class}</td>
                       <td>{student.section}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>{formatDate(student.admission_date) || '-'}</td>
                       <td>
                         <div className="action-buttons">
                           <button className="icon-btn primary-action" title="Preview Profile" onClick={() => setDrawerStudent(student)}>
@@ -419,7 +425,7 @@ export const StudentRecords: React.FC = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '32px', color: 'var(--color-text-muted)' }}>
+                    <td colSpan={7} style={{ textAlign: 'center', padding: '32px', color: 'var(--color-text-muted)' }}>
                       No students found matching your criteria.
                     </td>
                   </tr>
@@ -495,8 +501,17 @@ export const StudentRecords: React.FC = () => {
         )}
         {drawerStudent && (
           <div className="drawer-footer">
-            <button className="btn-primary" onClick={() => router.push(`/students/profile/${drawerStudent.id}`)}>
-              View Full Profile
+            <button 
+              className="btn-primary" 
+              disabled={!!viewingProfileId}
+              onClick={() => { setViewingProfileId(drawerStudent.id); router.push(`/students/profile/${drawerStudent.id}`); }}
+            >
+              {viewingProfileId === drawerStudent.id ? (
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.4)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.8s linear infinite', display: 'inline-block' }} />
+                  Loading...
+                </span>
+              ) : 'View Full Profile'}
             </button>
           </div>
         )}

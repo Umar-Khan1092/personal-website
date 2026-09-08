@@ -282,7 +282,13 @@ export const StudentProfile: React.FC = () => {
   return (
     <div className="profile-page">
       {user?.role !== 'Guardian' && (
-        <button className="btn-secondary back-btn" onClick={() => router.push('/students/records')}>
+        <button className="btn-secondary back-btn" onClick={() => {
+          if (student?.academic_class && student?.section) {
+            router.push(`/students?class=${encodeURIComponent(student.academic_class)}&section=${encodeURIComponent(student.section)}`);
+          } else {
+            router.push('/students');
+          }
+        }}>
           <ArrowLeft size={16} style={{ marginRight: '8px' }} />
           Back to Records
         </button>

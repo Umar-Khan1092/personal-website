@@ -1238,15 +1238,12 @@ export const FeeManagement: React.FC = () => {
 
         return (
           <div className="reports-section">
-            <div className="page-header" style={{ marginBottom: '24px' }}>
-              <h3 className="card-heading" style={{ fontSize: '20px' }}>Financial Reports Dashboard</h3>
-              <p className="body-text">At-a-glance financial summary and invoice tracking for the selected period.</p>
+            <div className="page-header" style={{ marginBottom: '16px' }}>
+              <h3 className="card-heading" style={{ fontSize: '20px' }}>Financial Reports</h3>
             </div>
 
             <div className="records-controls" style={{ padding: '12px 16px', marginBottom: '24px', backgroundColor: 'var(--color-surface)', borderRadius: '12px', border: '1px solid var(--color-border)' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <div style={{ fontWeight: 600, fontSize: '14px', color: 'var(--color-text-secondary)' }}>Filters:</div>
-                <div style={{ display: 'flex', gap: '12px', width: '100%', overflowX: 'auto', paddingBottom: '4px' }}>
+              <div style={{ display: 'flex', gap: '12px', width: '100%', overflowX: 'auto', paddingBottom: '4px' }}>
                 
                 <div className="filter-group" style={{ position: 'relative', flex: '1', minWidth: '140px' }}>
                   <Filter size={16} className="filter-icon" style={{ color: '#3b82f6', position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
@@ -1291,7 +1288,6 @@ export const FeeManagement: React.FC = () => {
                     )}
                   </div>
                   <input ref={monthInputRef} type="month" value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} style={{ position: 'absolute', top: 0, left: 0, width: 0, height: 0, opacity: 0, overflow: 'hidden', pointerEvents: 'none' }} />
-                </div>
                 </div>
               </div>
             </div>
@@ -1358,7 +1354,7 @@ export const FeeManagement: React.FC = () => {
                  onClick={() => setReportsView('pending')}
                  style={{ padding: '10px 20px', borderRadius: '8px', border: 'none', background: reportsView === 'pending' ? '#fee2e2' : 'transparent', color: reportsView === 'pending' ? '#b91c1c' : 'var(--color-text-muted)', fontWeight: 600, fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', transition: 'all 0.2s', whiteSpace: 'nowrap' }}
                >
-                 <AlertCircle size={16} /> Pending Invoices (Defaulters) ({reportsPendingCount})
+                 <AlertCircle size={16} /> Defaulters ({reportsPendingCount})
                </button>
                <button 
                  onClick={() => setReportsView('paid')}

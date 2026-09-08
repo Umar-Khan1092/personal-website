@@ -68,8 +68,25 @@ export default function DeviceEntry() {
             </button>
             <button onClick={() => {
               document.cookie = "is_standalone_pwa=true; path=/; max-age=" + 60*60*24*365;
-              router.push('/login');
-            }} style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 600, cursor: 'pointer', marginTop: '10px' }}>
+              // Use hard navigation so cookie is sent in the HTTP request header
+              window.location.href = '/login';
+            }} style={{ 
+              background: 'none', 
+              border: '1px solid var(--primary)', 
+              color: 'var(--primary)', 
+              fontWeight: 600, 
+              cursor: 'pointer', 
+              marginTop: '4px',
+              padding: '14px 20px',
+              width: '100%',
+              borderRadius: '10px',
+              fontSize: '15px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              minHeight: '52px',
+            }}>
               Already installed? Continue to Login →
             </button>
           </div>

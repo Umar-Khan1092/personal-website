@@ -166,7 +166,7 @@ export const AcademicInsights: React.FC = () => {
     let totalPassed = 0;
     
     const subjectStats: Record<string, { totalMarks: number, obtainedMarks: number, count: number }> = {};
-    const studentStats: Record<string, { studentId: string, name: string, roll: string, totalObtained: number, totalMax: number, subjects: number, failedSubjects: number }> = {};
+    const studentStats: Record<string, { studentId: string, name: string, roll: string, className: string, section: string, totalObtained: number, totalMax: number, subjects: number, failedSubjects: number }> = {};
 
     filteredResults.forEach(r => {
       const total_marks = r.total_marks || 100;
@@ -190,6 +190,8 @@ export const AcademicInsights: React.FC = () => {
           studentId: r.student_id, 
           name: stu ? stu.name : 'Unknown Student', 
           roll: stu ? stu.roll_number : 'N/A',
+          className: stu ? stu.academic_class : '',
+          section: stu ? stu.section : '',
           totalObtained: 0, 
           totalMax: 0, 
           subjects: 0, 
@@ -285,11 +287,10 @@ export const AcademicInsights: React.FC = () => {
           <h3 style={{ fontSize: '16px', fontWeight: 600, margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: '#1e293b' }}>
             <Filter size={18} color="#3b82f6" /> Professional Analytics Filters
           </h3>
-          <span style={{ fontSize: '13px', color: '#64748b' }}>Showing data for {analytics.totalRecords.toLocaleString()} results</span>
         </div>
         
         {/* Dropdowns Row */}
-        <div ref={dropdownRef} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', position: 'relative' }}>
+        <div ref={dropdownRef} className="analytics-filters-row" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', position: 'relative', overflowX: 'auto' }}>
           
           {/* Classes Dropdown */}
           <div style={{ position: 'relative' }}>
@@ -552,9 +553,6 @@ export const AcademicInsights: React.FC = () => {
                       <span style={{ fontWeight: 700, fontSize: '20px', color: '#991B1B' }}>{analytics.failRate}%</span>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: '#64748b', marginTop: '12px', background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <BarChart3 size={16} /> Based on {analytics.totalRecords.toLocaleString()} individual student exam records.
-                    </div>
                   </div>
                 </div>
               </div>
@@ -563,7 +561,7 @@ export const AcademicInsights: React.FC = () => {
             {activeTab === 'SubjectPerformance' && (
               <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '24px', color: '#1e293b' }}>Subject-wise Performance</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+                <div className="subject-performance-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
                   {analytics.subjects.map(s => (
                     <div key={s.subject} style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '20px', borderRadius: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
@@ -578,10 +576,6 @@ export const AcademicInsights: React.FC = () => {
                           borderRadius: '5px'
                         }}></div>
                       </div>
-                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '12px', display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Status: <span style={{ fontWeight: 600, color: s.avgPercentage >= 75 ? '#10B981' : s.avgPercentage >= 40 ? '#3B82F6' : '#EF4444' }}>{s.avgPercentage >= 75 ? 'Excellent' : s.avgPercentage >= 40 ? 'Average' : 'Needs Attention'}</span></span>
-                        <span>{s.count} Entries</span>
-                      </div>
                     </div>
                   ))}
                 </div>
@@ -592,19 +586,18 @@ export const AcademicInsights: React.FC = () => {
               <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '24px', color: '#1e293b' }}>Top Performers</h3>
                 {analytics.topPerformers.length > 0 ? (
-                  <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
+                  <div className="performers-grid" style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
                     {analytics.topPerformers.map((s, idx) => (
                       <div key={s.studentId} style={{ display: 'flex', alignItems: 'center', padding: '16px', border: '1px solid #E2E8F0', borderRadius: '12px', background: '#fff', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-                        <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: idx === 0 ? '#FEF3C7' : idx === 1 ? '#F1F5F9' : idx === 2 ? '#FFEDD5' : '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px', color: idx === 0 ? '#D97706' : idx === 1 ? '#64748B' : idx === 2 ? '#C2410C' : '#3B82F6', marginRight: '16px', border: idx < 3 ? `1px solid ${idx === 0 ? '#FDE68A' : idx === 1 ? '#E2E8F0' : '#FED7AA'}` : 'none' }}>
+                        <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: idx === 0 ? '#FEF3C7' : idx === 1 ? '#F1F5F9' : idx === 2 ? '#FFEDD5' : '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px', color: idx === 0 ? '#D97706' : idx === 1 ? '#64748B' : idx === 2 ? '#C2410C' : '#3B82F6', marginRight: '16px', border: idx < 3 ? `1px solid ${idx === 0 ? '#FDE68A' : idx === 1 ? '#E2E8F0' : '#FED7AA'}` : 'none', flexShrink: 0 }}>
                           #{idx + 1}
                         </div>
-                        <div style={{ flex: 1 }}>
-                          <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '15px' }}>{s.name}</div>
-                          <div style={{ fontSize: '13px', color: '#64748b', marginTop: '2px' }}>Roll: {s.roll}</div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</div>
+                          <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>{s.className}{s.section ? ` — ${s.section}` : ''}</div>
                         </div>
-                        <div style={{ textAlign: 'right', background: '#F0FDF4', padding: '8px 12px', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
+                        <div style={{ textAlign: 'right', background: '#F0FDF4', padding: '8px 12px', borderRadius: '8px', border: '1px solid #BBF7D0', flexShrink: 0 }}>
                           <div style={{ fontWeight: 700, fontSize: '16px', color: '#166534' }}>{s.percentage}%</div>
-                          <div style={{ fontSize: '11px', color: '#15803D', fontWeight: 500, marginTop: '2px' }}>{s.totalObtained}/{s.totalMax}</div>
                         </div>
                       </div>
                     ))}
@@ -617,44 +610,34 @@ export const AcademicInsights: React.FC = () => {
 
             {activeTab === 'AtRisk' && (
               <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <AlertTriangle size={20} color="#EF4444" /> At-Risk Students
                   </h3>
-                  <span style={{ fontSize: '13px', color: '#64748b', background: '#F1F5F9', padding: '6px 12px', borderRadius: '20px' }}>
+                  <span style={{ fontSize: '13px', background: '#FEF2F2', padding: '6px 12px', borderRadius: '20px', border: '1px solid #FECACA', color: '#DC2626', fontWeight: 500 }}>
                     Failing 2+ subjects or &lt;40% overall
                   </span>
                 </div>
                 
                 {analytics.atRisk.length > 0 ? (
-                  <div style={{ border: '1px solid #E2E8F0', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-                      <thead style={{ background: '#F8FAFC' }}>
-                        <tr>
-                          <th style={{ padding: '14px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 600, color: '#475569', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Student</th>
-                          <th style={{ padding: '14px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 600, color: '#475569', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Failed Subjects</th>
-                          <th style={{ padding: '14px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 600, color: '#475569', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Overall Percentage</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {analytics.atRisk.map((s, i) => (
-                          <tr key={s.studentId} style={{ borderBottom: i === analytics.atRisk.length - 1 ? 'none' : '1px solid #E2E8F0', background: 'white', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#FAFAF9'} onMouseLeave={e => e.currentTarget.style.background = 'white'}>
-                            <td style={{ padding: '16px 20px' }}>
-                              <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '14px' }}>{s.name}</div>
-                              <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>Roll: {s.roll} | ID: {s.studentId.substring(0,8)}...</div>
-                            </td>
-                            <td style={{ padding: '16px 20px' }}>
-                              <span style={{ padding: '6px 12px', background: '#FEF2F2', color: '#DC2626', borderRadius: '20px', fontSize: '12px', fontWeight: 600, display: 'inline-block', border: '1px solid #FECACA' }}>
-                                {s.failedSubjects} Subject(s)
-                              </span>
-                            </td>
-                            <td style={{ padding: '16px 20px', fontWeight: 700, fontSize: '15px', color: s.percentage < 40 ? '#DC2626' : '#334155' }}>
-                              {s.percentage}%
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  <div className="at-risk-grid" style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+                    {analytics.atRisk.map((s, idx) => (
+                      <div key={s.studentId} style={{ display: 'flex', alignItems: 'center', padding: '16px', border: '1px solid #FECACA', borderRadius: '12px', background: '#FFF', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
+                        <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '15px', color: '#DC2626', marginRight: '16px', border: '1px solid #FECACA', flexShrink: 0 }}>
+                          #{idx + 1}
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</div>
+                          <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>{s.className}{s.section ? ` — ${s.section}` : ''}</div>
+                        </div>
+                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                          <div style={{ background: '#FEF2F2', padding: '6px 10px', borderRadius: '8px', border: '1px solid #FECACA', marginBottom: '4px' }}>
+                            <div style={{ fontWeight: 700, fontSize: '16px', color: '#DC2626' }}>{s.percentage}%</div>
+                          </div>
+                          <div style={{ fontSize: '11px', color: '#EF4444', fontWeight: 500 }}>{s.failedSubjects} failed</div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 ) : (
                   <div style={{ padding: '48px 20px', textAlign: 'center', background: '#F0FDF4', borderRadius: '12px', border: '1px solid #BBF7D0' }}>

@@ -564,7 +564,7 @@ input[type="file"]::file-selector-button:hover {
    MOBILE RESPONSIVENESS OVERRIDES
    ========================================================================== */
 @media (max-width: 768px) {
-  /* Tables */
+  /* ── TABLES ── */
   .table-container {
     width: 100%;
     margin: 0;
@@ -576,19 +576,14 @@ input[type="file"]::file-selector-button:hover {
     scrollbar-width: none;
     position: relative;
   }
-  .table-container::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .data-table {
-    min-width: 800px; /* Increased to prevent squishing of columns (e.g. staff table) */
-  }
+  .table-container::-webkit-scrollbar { display: none; }
+  .data-table { min-width: 600px; }
   .data-table th, .data-table td {
-    padding: 10px 12px !important;
-    font-size: 13px !important;
+    padding: 10px 10px !important;
+    font-size: 12.5px !important;
   }
 
-  /* Layout wrappers */
+  /* ── LAYOUT WRAPPERS ── */
   .main-content-wrapper, .staff-layout, .student-layout, .teacher-layout, .guardian-layout, .admin-layout {
     width: 100vw;
     padding-left: 0 !important;
@@ -599,8 +594,8 @@ input[type="file"]::file-selector-button:hover {
     overflow-x: hidden;
     width: 100%;
   }
-  
-  /* Edge-to-edge UI for Main Cards on Mobile */
+
+  /* ── CARDS: edge-to-edge on mobile ── */
   .card, .premium-card, .profile-content, .class-card {
     border-radius: 0 !important;
     border-left: none !important;
@@ -608,32 +603,81 @@ input[type="file"]::file-selector-button:hover {
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
-  .page-content > .card, .page-content > .premium-card {
-    padding: 16px 12px !important;
-  }
-  
-  /* Remove excessive margins */
+  .page-content > .card, .page-content > .premium-card { padding: 14px 12px !important; }
+
+  /* ── PAGE HEADER ── */
   .page-header {
-    padding: 16px 12px 0 12px !important;
-    margin-bottom: 12px !important;
+    padding: 14px 12px 0 12px !important;
+    margin-bottom: 10px !important;
   }
-  
+
+  /* ── FILTERS BAR ── */
   .filters-bar {
-    padding: 12px !important;
+    padding: 10px 12px !important;
     border-radius: 0 !important;
     border-left: none !important;
     border-right: none !important;
-    margin-bottom: 16px !important;
+    margin-bottom: 12px !important;
     width: 100% !important;
     max-width: 100vw !important;
   }
-  
-  .student-classes-page {
-    padding: 0 !important;
+
+  .student-classes-page { padding: 0 !important; }
+
+  /* ── FORM REGISTRATION ── */
+  .registration-page { padding: 0 !important; }
+  .registration-inner {
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    padding: 14px 12px !important;
+  }
+  .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .input-label { font-size: 11px !important; }
+  .input-field { padding: 8px 10px !important; font-size: 13px !important; }
+
+  /* ── RECORDS CONTROLS: search on one row, filters on next ── */
+  .records-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .records-controls .search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: unset !important;
+  }
+  .records-controls .filters {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .records-controls .filters select,
+  .records-controls .filters .filter-select-wrapper select {
+    font-size: 12px !important;
+    padding: 7px 10px !important;
   }
 
-  /* Professional Horizontal Scrolling for Filters & Controls */
-  .form-row, .records-controls > div, .action-row, .horizontal-scroll-mobile, .filters-bar {
+  /* ── SEARCH BOX ── */
+  .search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: unset !important;
+    height: 40px !important;
+  }
+
+  /* ── FORM ROW / ACTION ROW: horizontal scrollable ── */
+  .form-row, .action-row, .horizontal-scroll-mobile {
     flex-direction: row !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
@@ -641,132 +685,376 @@ input[type="file"]::file-selector-button:hover {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
+  .form-row::-webkit-scrollbar, .action-row::-webkit-scrollbar, .horizontal-scroll-mobile::-webkit-scrollbar { display: none; }
+  .form-row > *, .action-row > *, .horizontal-scroll-mobile > * { flex-shrink: 0; }
 
-  /* Form Grid Overrides for Mobile */
-  .registration-page {
-    padding: 0 !important;
-  }
-  .registration-inner {
-    border-radius: 0 !important;
-    border-left: none !important;
-    border-right: none !important;
-    box-shadow: none !important;
-    padding: 16px 12px !important;
-  }
-  .form-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-  }
-  .input-label {
-    font-size: 11px !important; /* Slightly smaller for 2 per row */
-  }
-  .input-field {
-    padding: 8px 10px !important;
-    font-size: 13px !important;
-  }
-
-  .form-row::-webkit-scrollbar, .records-controls > div::-webkit-scrollbar, .action-row::-webkit-scrollbar, .horizontal-scroll-mobile::-webkit-scrollbar, .filters-bar::-webkit-scrollbar {
-    display: none;
-  }
-  .form-row > *, .records-controls > div > *, .action-row > *, .filters-bar > * {
-    flex-shrink: 0;
-  }
-  
-  /* Ensure grids don't overflow the screen width */
+  /* ── GRIDS ── */
   .teacher-cards-grid, .student-cards-grid, .class-cards-grid, .kpi-grid, .reports-cards-grid {
     width: 100% !important;
     max-width: 100vw !important;
     box-sizing: border-box !important;
   }
 
-  .records-controls {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .form-group {
-    /* Allow form groups to shrink and fit side-by-side or horizontally scroll */
-    min-width: 140px;
-  }
-  .search-box {
-    width: 200px !important; /* Fixed width in mobile to allow scrolling alongside others */
-    min-width: 200px;
-  }
-  
-  /* Horizontal scrolling for tabs */
-  .profile-tabs-container, .profile-nav-horizontal, .nav-tabs-mobile {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-    width: 100%;
-    scrollbar-width: none; /* Firefox */
-    display: flex;
-    flex-wrap: nowrap !important;
-    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-    padding: 0 4px;
-  }
-  .profile-tabs-container::-webkit-scrollbar, .profile-nav-horizontal::-webkit-scrollbar, .nav-tabs-mobile::-webkit-scrollbar {
-    display: none; /* Safari and Chrome */
-  }
-  .profile-tab-horizontal {
-    flex-shrink: 0;
-    font-size: 12px !important;
-    padding: 6px 10px !important;
-  }
-
-  /* Specific Card Grids overrides for mobile (2 per row) */
-  .kpi-grid {
+  /* 2-per-row card grids */
+  .kpi-grid,
+  .subject-performance-grid,
+  .performers-grid,
+  .at-risk-grid,
+  .analytics-filters-row {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
+    display: grid !important;
+    gap: 10px !important;
     padding: 0 12px !important;
   }
   .teacher-cards-grid, .student-cards-grid, .class-cards-grid {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
+    gap: 10px !important;
     padding: 0 12px 12px 12px !important;
   }
   .reports-cards-grid {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 12px !important;
+    gap: 10px !important;
     padding: 0 12px 12px 12px !important;
   }
-  
-  /* Make sure classes card in grid retains its shape but is squished properly */
+
+  /* Class card sizing */
   .class-cards-grid .class-card {
     border-radius: 12px !important;
     border: 1px solid var(--color-border) !important;
-    padding: 16px 12px !important;
+    padding: 14px 10px !important;
   }
-  
-  /* Make all text smaller inside mobile cards to fit 2 per row */
+
+  /* KPI/Card text sizes */
   .kpi-title { font-size: 11px !important; }
   .kpi-value { font-size: 18px !important; }
-  
-  .class-cards-grid .class-name { font-size: 15px !important; white-space: normal; word-break: break-word; }
-  .class-cards-grid .section-name { font-size: 12px !important; }
-  .class-cards-grid .student-count-badge { padding: 4px 6px !important; font-size: 11px !important; gap: 4px !important; white-space: nowrap; }
-  .class-cards-grid .class-icon { width: 36px !important; height: 36px !important; }
-  .class-cards-grid .class-icon svg { width: 18px !important; height: 18px !important; }
   .kpi-trend { font-size: 10px !important; }
 
-  /* Modals */
+  /* Class card text */
+  .class-cards-grid .class-name { font-size: 14px !important; white-space: normal; word-break: break-word; }
+  .class-cards-grid .section-name { font-size: 12px !important; }
+  .class-cards-grid .student-count-badge { padding: 3px 6px !important; font-size: 11px !important; gap: 4px !important; white-space: nowrap; }
+  .class-cards-grid .class-icon { width: 34px !important; height: 34px !important; }
+  .class-cards-grid .class-icon svg { width: 16px !important; height: 16px !important; }
+
+  /* ── PROFILE TABS ── */
+  .profile-tabs-container, .profile-nav-horizontal, .nav-tabs-mobile {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    scrollbar-width: none;
+    display: flex;
+    flex-wrap: nowrap !important;
+    padding: 0 4px;
+  }
+  .profile-tabs-container::-webkit-scrollbar, .profile-nav-horizontal::-webkit-scrollbar, .nav-tabs-mobile::-webkit-scrollbar { display: none; }
+  .profile-tab-horizontal { flex-shrink: 0; font-size: 12px !important; padding: 6px 10px !important; }
+
+  /* ── MODALS ── */
   .modal-content {
-    width: 95% !important;
-    max-height: 90vh !important;
+    width: 96% !important;
+    max-height: 88vh !important;
     overflow-y: auto !important;
-    padding: 16px !important;
+    padding: 14px !important;
   }
 
+  /* ── FORM GROUP ── */
+  .form-group { min-width: 120px; }
+
+  /* ── BUTTONS: compact on mobile ── */
+  .btn-primary { height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .btn-secondary { height: 36px; padding: 0 12px; font-size: 13px; }
+
+  /* ── STUDENT MANAGEMENT ── */
+  /* Register New — compact, right-aligned, no full-width */
+  .records-controls .btn-primary,
+  .student-classes-page .btn-primary {
+    width: auto !important;
+    height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    align-self: flex-end !important;
+  }
+
+  /* Student class header: stat badge + register button side by side */
+  .page-header { flex-wrap: wrap !important; gap: 8px !important; }
+  .page-header > div:last-child { flex-wrap: wrap !important; gap: 8px !important; }
+
+  /* ── DASHBOARD: Academic Insights filters 2 per row ── */
+  .analytics-filters-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  /* ── DASHBOARD: Subject-wise performance cards 2 per row ── */
+  .subject-performance-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* ── DASHBOARD: Top Performers & At-Risk 2 per row ── */
+  .performers-grid, .at-risk-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* ── STUDENT PROFILE: Attendance cards 2 per row ── */
+  .attendance-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* ── STUDENT PROFILE: Results filters compact 1 row ── */
+  .results-filters-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    width: 100% !important;
+    padding-bottom: 4px;
+  }
+  .results-filters-row::-webkit-scrollbar { display: none; }
+  .results-filters-row > * { flex-shrink: 0; font-size: 12px !important; }
+  .results-filters-row select { padding: 7px 8px !important; font-size: 12px !important; max-width: 130px; }
+  .results-filters-row input[type="date"],
+  .results-filters-row input[type="month"] { padding: 7px 8px !important; font-size: 12px !important; max-width: 140px; }
+
+  /* ── STUDENT PROFILE: Result cards full width ── */
+  .result-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  .result-card-content {
+    overflow-x: visible !important;
+  }
+  /* Result marks table — scroll within card only */
+  .result-marks-table {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100%;
+  }
+
+  /* ── ATTENDANCE APPROVAL: Filters in one compact row ── */
+  .attendance-filters-card {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding: 10px 12px !important;
+    align-items: flex-end !important;
+  }
+  .attendance-filters-card::-webkit-scrollbar { display: none; }
+  .attendance-filters-card > * { flex-shrink: 0; min-width: 0; }
+  .attendance-filters-card label { font-size: 11px !important; margin-bottom: 4px !important; }
+  .attendance-filters-card .input-field { font-size: 12px !important; padding: 6px 8px !important; min-width: 90px; max-width: 120px; }
+  .attendance-filters-card .btn-secondary { display: none !important; } /* Hide Clear Filters on mobile */
+
+  /* ── ATTENDANCE STATUS TABS: All Classes / Pending / Submitted by Teachers ── */
+  /* Make the 3 cards compact and fit in one row on mobile */
+  .attendance-tab-cards {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    overflow-x: visible !important;
+    flex-wrap: nowrap !important;
+  }
+  .attendance-tab-cards > div {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 10px 8px !important;
+  }
+  .attendance-tab-cards > div > div:first-child {
+    padding: 10px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+  }
+  .attendance-tab-cards > div > div:first-child svg { width: 18px !important; height: 18px !important; }
+  .attendance-tab-cards > div > .card.hover-effect > div:last-child > div:first-child { font-size: 11px !important; }
+  .attendance-tab-cards > div > .card.hover-effect > div:last-child > div:last-child { font-size: 1.4rem !important; }
+
+  /* ── ATTENDANCE REPORTS: Class + Section in one row ── */
+  .att-report-filters {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .att-report-filters::-webkit-scrollbar { display: none; }
+  .att-report-filters > * { flex-shrink: 0; }
+
+  /* Quick Select compact */
+  .att-quick-select {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .att-quick-select > * { font-size: 12px !important; padding: 6px 10px !important; }
+
+  /* ── FEE MANAGEMENT RECEIVE: filters layout ── */
+  .fee-receive-filters {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .fee-receive-filters .search-row {
+    width: 100% !important;
+  }
+  .fee-receive-filters .filter-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  .fee-receive-filters .filter-row::-webkit-scrollbar { display: none; }
+  .fee-receive-filters .filter-row > * { flex-shrink: 0; font-size: 12px !important; }
+
+  /* ── FEE REPORTS: tabs compact in one row ── */
+  .fee-reports-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .fee-reports-tabs::-webkit-scrollbar { display: none; }
+  .fee-reports-tabs > button {
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    padding: 8px 12px !important;
+    white-space: nowrap !important;
+  }
+
+  /* FEE REPORTS: filters 2 per row */
+  .fee-reports-filters-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .fee-reports-filters-inner > * { flex: 1 1 45% !important; min-width: 0; }
+
+  /* ── STAFF: filters layout ── */
+  .staff-search-filters {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .staff-search-filters .search-row { width: 100% !important; }
+  .staff-search-filters .filters-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  .staff-search-filters .filters-row > * { flex: 1 1 auto; font-size: 12px !important; }
+  /* Staff Register New below tabs */
+  .staff-register-btn {
+    width: auto !important;
+    align-self: flex-start !important;
+    margin-top: 8px !important;
+    height: 38px !important;
+    font-size: 13px !important;
+  }
+
+  /* ── TEACHER PROFILE: Attendance cards 2 per row ── */
+  .teacher-attendance-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* Teacher Attendance table: compact */
+  .teacher-att-table { min-width: 320px !important; }
+  .teacher-att-table th, .teacher-att-table td {
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  /* ── TIMETABLE GLOBAL FILTERS: one compact row ── */
+  .timetable-global-filters {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding: 10px 12px !important;
+    align-items: flex-end !important;
+  }
+  .timetable-global-filters::-webkit-scrollbar { display: none; }
+  .timetable-global-filters > * { flex: 1 1 0 !important; min-width: 90px !important; flex-shrink: 1 !important; }
+  .timetable-global-filters label { font-size: 11px !important; }
+  .timetable-global-filters .input-field { font-size: 12px !important; padding: 6px 8px !important; }
+
+  /* ── EXPENSE MANAGEMENT: filters layout ── */
+  .expense-filters-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .expense-filters-bar .search-row { width: 100% !important; }
+  .expense-filters-bar .secondary-filters {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  .expense-filters-bar .secondary-filters::-webkit-scrollbar { display: none; }
+  .expense-filters-bar .secondary-filters > * { flex-shrink: 0; font-size: 12px !important; }
+
+  /* ── UTILITY ── */
   .stacked-header-mobile {
     flex-direction: column !important;
     align-items: stretch !important;
   }
-  .full-width-mobile {
-    width: 100% !important;
-    justify-content: center;
+  .full-width-mobile { width: 100% !important; justify-content: center; }
+
+  /* Prevent admin-split-layout from side-scrolling */
+  .admin-split-layout { flex-direction: column !important; gap: 12px !important; }
+  .admin-split-left { padding-right: 0 !important; overflow: visible !important; }
+
+  /* Prevent Pay Now popup payment amount from getting hidden */
+  .payment-amount-display {
+    font-size: 24px !important;
+    padding: 12px 16px !important;
+    word-break: break-all !important;
+    min-height: 50px !important;
   }
+
+  /* ── SPIN ANIMATION ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
 }
+

@@ -365,7 +365,7 @@ export const AdminAttendanceApproval: React.FC = () => {
       )}
 
       {/* Date, Class, Section Filters */}
-      <div className="card" style={{ marginBottom: '24px', display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+      <div className="card attendance-filters-card" style={{ marginBottom: '24px', display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
         <div style={{ flex: 1, minWidth: '200px' }}>
           <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500 }}>Date</label>
           <input 
@@ -409,7 +409,7 @@ export const AdminAttendanceApproval: React.FC = () => {
         </button>
       </div>
 
-      <div style={{ display: 'flex', gap: '24px', marginBottom: '24px', alignItems: 'stretch' }}>
+      <div className="attendance-tab-cards" style={{ display: 'flex', gap: '24px', marginBottom: '24px', alignItems: 'stretch' }}>
         <div style={{ flex: 1, display: 'flex' }}>
           <div 
             className="card hover-effect" 
@@ -452,7 +452,7 @@ export const AdminAttendanceApproval: React.FC = () => {
               <CheckCircle size={24} color="#059669" />
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', marginBottom: '4px', fontWeight: 500 }}>Completed</div>
+              <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', marginBottom: '4px', fontWeight: 500 }}>Submitted by Teachers</div>
               <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-primary)' }}>{combos.submittedCount}</div>
             </div>
           </div>

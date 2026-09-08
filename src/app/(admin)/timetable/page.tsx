@@ -729,7 +729,7 @@ export const AdminTimetable: React.FC = () => {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           {/* Filters for Global Time Table */}
-          <div className="card" style={{ padding: '16px', display: 'flex', gap: '16px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+          <div className="card timetable-global-filters" style={{ padding: '16px', display: 'flex', gap: '16px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: '200px' }}>
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500 }}>Filter by Teacher</label>
               <select 
@@ -766,13 +766,6 @@ export const AdminTimetable: React.FC = () => {
                 ))}
               </select>
             </div>
-            <button 
-              className="btn-secondary" 
-              onClick={() => setGlobalFilters({ teacher_id: '', class_name: '', section: '' })}
-              style={{ height: '38px' }}
-            >
-              Clear Filters
-            </button>
           </div>
 
           {(() => {
